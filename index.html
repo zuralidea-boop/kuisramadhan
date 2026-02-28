@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Misi Rahasia: Penjaga Hati & Lisan</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css" rel="stylesheet">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Luckiest+Guy&family=Quicksand:wght@400;700&display=swap');
+        
+        body {
+            font-family: 'Quicksand', sans-serif;
+            background: #f0f9ff;
+            overflow-x: hidden;
+        }
+        .font-header { font-family: 'Luckiest+Guy', cursive; letter-spacing: 2px; }
+        .slide { display: none; min-height: 100vh; width: 100vw; }
+        .slide.active { display: flex; flex-direction: column; justify-content: center; align-items: center; }
+        
+        .btn-game {
+            transition: all 0.3s;
+            transform: translateY(0);
+        }
+        .btn-game:hover { transform: translateY(-5px); box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1); }
+        
+        .gradient-bg {
+            background: linear-gradient(135deg, #3b82f6 0%, #2dd4bf 100%);
+        }
+
+        .feedback-overlay {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0,0,0,0.85);
+            z-index: 100;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 20px;
+        }
+
+        .mission-card {
+            cursor: pointer;
+            perspective: 1000px;
+        }
+        
+        .flip-card-inner {
+            position: relative;
+            width: 100%;
+            height: 150px;
+            text-align: center;
+            transition: transform 0.6s;
+            transform-style: preserve-3d;
+        }
+
+        .flip-card-active .flip-card-inner {
+            transform: rotateY(180deg);
+        }
+
+        .flip-card-front, .flip-card-back {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            -webkit-backface-visibility: hidden;
+            backface-visibility: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 1rem;
+            padding: 1rem;
+        }
+
+        .flip-card-back {
+            transform: rotateY(180deg);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Slide 1: Judul -->
+    <div id="slide-1" class="slide active gradient-bg p-6 relative">
+        <div class="text-white text-center animate__animated animate__bounceIn">
+            <p class="text-2xl font-bold mb-2 tracking-widest text-blue-100 uppercase">Pesantren Kilat 2-3 Maret 2026</p>
+            <h1 class="text-5xl md:text-7xl font-header mb-4">MISI RAHASIA:</h1>
+            <h2 class="text-3xl md:text-4xl font-bold mb-8 italic text-yellow-300 underline">Penjaga Hati & Lisan 🛡️</h2>
+            <p class="text-xl mb-12 bg-white/20 inline-block px-6 py-2 rounded-full backdrop-blur-sm border border-white/30">Materi Interaktif Kelas 4 & 5 SD</p>
+            <br>
+            <button onclick="nextSlide()" class="bg-yellow-400 hover:bg-yellow-300 text-blue-900 font-bold py-5 px-12 rounded-full text-2xl shadow-2xl btn-game animate__animated animate__pulse animate__infinite">
+                MULAI PETUALANGAN! 🚀
+            </button>
+        </div>
+        <!-- Catatan Kaki -->
+        <div class="absolute bottom-6 left-0 w-full text-center text-blue-100/70 text-sm font-bold tracking-widest">
+            BY SYAHRIAL
+        </div>
+    </div>
+
+    <!-- Slide 2: Menu Utama -->
+    <div id="slide-2" class="slide bg-white p-6">
+        <h2 class="text-4xl font-header text-blue-600 mb-10 text-center">Pilih Misi Kita:</h2>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 max-w-5xl w-full">
+            <button onclick="goToSlide(3)" class="p-8 bg-blue-100 rounded-3xl border-4 border-blue-400 btn-game">
+                <span class="text-6xl block mb-4">💎</span>
+                <h3 class="text-2xl font-bold text-blue-800 uppercase">Misi 1:<br>Jujur</h3>
+            </button>
+            <button onclick="goToSlide(4)" class="p-8 bg-green-100 rounded-3xl border-4 border-green-400 btn-game">
+                <span class="text-6xl block mb-4">👄</span>
+                <h3 class="text-2xl font-bold text-green-800 uppercase">Misi 2:<br>Lisan</h3>
+            </button>
+            <button onclick="goToSlide(5)" class="p-8 bg-purple-100 rounded-3xl border-4 border-purple-400 btn-game">
+                <span class="text-6xl block mb-4">🤝</span>
+                <h3 class="text-2xl font-bold text-purple-800 uppercase">Misi 3:<br>Perilaku</h3>
+            </button>
+        </div>
+        <div class="mt-12">
+            <button onclick="goToSlide(6)" class="bg-red-500 text-white px-12 py-4 rounded-full font-bold hover:bg-red-600 shadow-xl text-2xl transition-all animate__animated animate__shakeX animate__infinite animate__slower">TES DETEKTIF AKHLAK 🕵️‍♂️</button>
+        </div>
+    </div>
+
+    <!-- Slide 3: Misi 1 (Interaktif Flip Cards) -->
+    <div id="slide-3" class="slide bg-blue-50 p-6 overflow-y-auto">
+        <div class="max-w-5xl w-full text-center">
+            <h2 class="text-5xl font-header text-blue-600 mb-4">MISI 1: TEBAK NIAT JUJUR</h2>
+            <p class="text-xl text-blue-800 mb-8 italic">Klik pada kartu untuk membuka rahasia kejujuran!</p>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-10">
+                <!-- Card 1 -->
+                <div class="mission-card" onclick="this.classList.toggle('flip-card-active')">
+                    <div class="flip-card-inner">
+                        <div class="flip-card-front bg-blue-400 text-white font-bold text-xl">
+                            Berbuat baik agar dipuji Ustadz/Guru?
+                        </div>
+                        <div class="flip-card-back bg-red-500 text-white text-lg font-bold">
+                            ❌ TIDAK JUJUR! <br> Ini namanya 'Riya'. Harusnya niat karena Allah.
+                        </div>
+                    </div>
+                </div>
+                <!-- Card 2 -->
+                <div class="mission-card" onclick="this.classList.toggle('flip-card-active')">
+                    <div class="flip-card-inner">
+                        <div class="flip-card-front bg-blue-400 text-white font-bold text-xl">
+                            Mengaku kalau tidak sengaja menumpahkan air?
+                        </div>
+                        <div class="flip-card-back bg-green-500 text-white text-lg font-bold">
+                            ✅ JUJUR! <br> Mengakui kesalahan adalah tanda anak hebat.
+                        </div>
+                    </div>
+                </div>
+                <!-- Card 3 -->
+                <div class="mission-card" onclick="this.classList.toggle('flip-card-active')">
+                    <div class="flip-card-inner">
+                        <div class="flip-card-front bg-blue-400 text-white font-bold text-xl">
+                            Bilang "Ya aku bawa bukunya" padahal ketinggalan?
+                        </div>
+                        <div class="flip-card-back bg-red-500 text-white text-lg font-bold">
+                            ❌ TIDAK JUJUR! <br> Itu bohong kecil yang bisa jadi besar.
+                        </div>
+                    </div>
+                </div>
+                <!-- Card 4 -->
+                <div class="mission-card" onclick="this.classList.toggle('flip-card-active')">
+                    <div class="flip-card-inner">
+                        <div class="flip-card-front bg-blue-400 text-white font-bold text-xl">
+                            Tetap tenang saat ulangan tanpa menyontek?
+                        </div>
+                        <div class="flip-card-back bg-green-500 text-white text-lg font-bold">
+                            ✅ JUJUR! <br> Hasil sendiri jauh lebih berkah dan mulia.
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <button onclick="goToSlide(2)" class="bg-blue-600 text-white px-8 py-3 rounded-full font-bold shadow-lg hover:bg-blue-700 transition">← Kembali ke Menu</button>
+        </div>
+    </div>
+
+    <!-- Slide 4: Misi 2 (Interaktif Word Filter) -->
+    <div id="slide-4" class="slide bg-green-50 p-6 overflow-y-auto">
+        <div class="max-w-4xl w-full text-center">
+            <h2 class="text-5xl font-header text-green-600 mb-4">MISI 2: FILTER LISAN</h2>
+            <p class="text-xl text-green-800 mb-8">Klik kata-kata di bawah untuk memfilternya!</p>
+            
+            <div class="bg-white p-10 rounded-3xl shadow-xl mb-8 flex flex-wrap justify-center gap-4">
+                <button onclick="filterLisan(this, true)" class="px-6 py-3 bg-gray-100 rounded-full text-xl font-bold hover:bg-green-100 transition">Assalamu'alaikum</button>
+                <button onclick="filterLisan(this, false)" class="px-6 py-3 bg-gray-100 rounded-full text-xl font-bold hover:bg-red-100 transition">Bodoh kamu!</button>
+                <button onclick="filterLisan(this, true)" class="px-6 py-3 bg-gray-100 rounded-full text-xl font-bold hover:bg-green-100 transition">Terima Kasih</button>
+                <button onclick="filterLisan(this, false)" class="px-6 py-3 bg-gray-100 rounded-full text-xl font-bold hover:bg-red-100 transition">Ghibah/Gosip</button>
+                <button onclick="filterLisan(this, true)" class="px-6 py-3 bg-gray-100 rounded-full text-xl font-bold hover:bg-green-100 transition">Tolong ya...</button>
+                <button onclick="filterLisan(this, false)" class="px-6 py-3 bg-gray-100 rounded-full text-xl font-bold hover:bg-red-100 transition">Ah, malas!</button>
+                <button onclick="filterLisan(this, true)" class="px-6 py-3 bg-gray-100 rounded-full text-xl font-bold hover:bg-green-100 transition">Subhanallah</button>
+                <button onclick="filterLisan(this, false)" class="px-6 py-3 bg-gray-100 rounded-full text-xl font-bold hover:bg-red-100 transition">Dasar Jelek!</button>
+            </div>
+            
+            <div class="grid grid-cols-2 gap-4 max-w-lg mx-auto mb-8">
+                <div class="bg-green-200 p-4 rounded-2xl">
+                    <p class="font-bold text-green-800">TABUNGAN SURGA ✅</p>
+                    <div id="lisan-baik" class="text-sm mt-2 text-green-900"></div>
+                </div>
+                <div class="bg-red-200 p-4 rounded-2xl">
+                    <p class="font-bold text-red-800">JANGAN DIUCAP ❌</p>
+                    <div id="lisan-buruk" class="text-sm mt-2 text-red-900"></div>
+                </div>
+            </div>
+            
+            <button onclick="goToSlide(2)" class="bg-green-600 text-white px-8 py-3 rounded-full font-bold shadow-lg hover:bg-green-700 transition">← Kembali ke Menu</button>
+        </div>
+    </div>
+
+    <!-- Slide 5: Misi 3 (Interaktif Icon Explorer) -->
+    <div id="slide-5" class="slide bg-purple-50 p-6 overflow-y-auto">
+        <div class="max-w-5xl w-full text-center">
+            <h2 class="text-5xl font-header text-purple-600 mb-4">MISI 3: PETUALANGAN ADAB</h2>
+            <p class="text-xl text-purple-800 mb-8">Jelajahi setiap ikon untuk mempelajari adab!</p>
+            
+            <div id="adab-explorer" class="grid grid-cols-2 md:grid-cols-3 gap-6 mb-10">
+                <div onclick="showAdab('🕌', 'Adab di Masjid', 'Masuk kaki kanan, tidak lari-lari, dan tenang saat mendengarkan khutbah.')" class="bg-white p-6 rounded-3xl shadow-lg hover:scale-105 transition cursor-pointer border-b-8 border-purple-400">
+                    <span class="text-5xl">🕌</span>
+                    <p class="font-bold mt-2">Masjid</p>
+                </div>
+                <div onclick="showAdab('🏠', 'Adab di Rumah', 'Membantu Ibu merapikan kasur dan tidak membentak Ayah.')" class="bg-white p-6 rounded-3xl shadow-lg hover:scale-105 transition cursor-pointer border-b-8 border-purple-400">
+                    <span class="text-5xl">🏠</span>
+                    <p class="font-bold mt-2">Rumah</p>
+                </div>
+                <div onclick="showAdab('🏫', 'Adab di Sekolah', 'Mendengarkan guru saat bicara dan meminjamkan alat tulis ke teman.')" class="bg-white p-6 rounded-3xl shadow-lg hover:scale-105 transition cursor-pointer border-b-8 border-purple-400">
+                    <span class="text-5xl">🏫</span>
+                    <p class="font-bold mt-2">Sekolah</p>
+                </div>
+                <div onclick="showAdab('🥘', 'Adab Makan', 'Duduk manis, gunakan tangan kanan, dan jangan lupa Baca Doa.')" class="bg-white p-6 rounded-3xl shadow-lg hover:scale-105 transition cursor-pointer border-b-8 border-purple-400">
+                    <span class="text-5xl">🥘</span>
+                    <p class="font-bold mt-2">Makan</p>
+                </div>
+                <div onclick="showAdab('😴', 'Adab Tidur', 'Berwudhu sebelum tidur, miring ke kanan, dan baca doa perlindungan.')" class="bg-white p-6 rounded-3xl shadow-lg hover:scale-105 transition cursor-pointer border-b-8 border-purple-400">
+                    <span class="text-5xl">😴</span>
+                    <p class="font-bold mt-2">Tidur</p>
+                </div>
+                <div onclick="showAdab('👫', 'Adab Bergaul', 'Mudah memaafkan teman dan tidak memanggil dengan sebutan buruk.')" class="bg-white p-6 rounded-3xl shadow-lg hover:scale-105 transition cursor-pointer border-b-8 border-purple-400">
+                    <span class="text-5xl">👫</span>
+                    <p class="font-bold mt-2">Teman</p>
+                </div>
+            </div>
+            
+            <div id="adab-display" class="bg-purple-600 text-white p-6 rounded-3xl shadow-2xl mb-8 hidden animate__animated animate__fadeInUp">
+                <span id="adab-icon-big" class="text-6xl mb-4 block"></span>
+                <h3 id="adab-title-big" class="text-2xl font-bold mb-2"></h3>
+                <p id="adab-text-big" class="text-lg"></p>
+            </div>
+            
+            <button onclick="goToSlide(2)" class="bg-purple-600 text-white px-8 py-3 rounded-full font-bold shadow-lg hover:bg-purple-700 transition">← Kembali ke Menu</button>
+        </div>
+    </div>
+
+    <!-- Slide 6: Tes Detektif Akhlak (Tetap Interaktif) -->
+    <div id="slide-6" class="slide bg-red-50 p-6 overflow-y-auto">
+        <div id="quiz-container" class="max-w-3xl w-full text-center">
+            <h2 class="text-4xl font-header text-red-600 mb-4">TES DETEKTIF AKHLAK</h2>
+            <div class="bg-white p-8 rounded-3xl shadow-2xl w-full relative border-t-8 border-red-500">
+                <div id="quiz-question-container">
+                    <div class="mb-4 text-gray-400 font-bold uppercase tracking-widest text-sm italic">
+                        Kasus <span id="current-q-num">1</span> dari <span id="total-q-num">5</span>
+                    </div>
+                    <p id="quiz-question" class="text-2xl font-bold mb-8 text-gray-800">Memuat pertanyaan...</p>
+                    <div id="quiz-options" class="space-y-4"></div>
+                </div>
+            </div>
+            <div class="mt-6 flex justify-between items-center px-4">
+                 <button onclick="goToSlide(2)" class="text-gray-500 font-bold hover:underline">Berhenti</button>
+                 <div id="score-display" class="font-bold text-white text-xl bg-red-600 px-6 py-2 rounded-full shadow-lg">Skor: 0</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Slide 7: Penutup -->
+    <div id="slide-7" class="slide gradient-bg p-6">
+        <div class="text-white text-center animate__animated animate__fadeInUp max-w-2xl">
+            <h2 class="text-6xl font-header mb-8 text-yellow-300">MISI SELESAI! 🏅</h2>
+            <div class="bg-white/20 backdrop-blur-md p-10 rounded-3xl border-2 border-white/30 mb-8">
+                <p class="text-4xl mb-6 font-bold uppercase">Sertifikat Detektif:</p>
+                <p class="text-2xl italic mb-4">"Selamat! Kamu telah menjadi Penjaga Hati & Lisan yang hebat."</p>
+                <div class="text-yellow-200 font-bold text-3xl" id="final-score-text"></div>
+            </div>
+            <div class="flex flex-col md:flex-row space-y-4 md:space-y-0 md:space-x-4 justify-center">
+                <button onclick="goToSlide(1)" class="bg-white text-blue-600 font-bold px-10 py-4 rounded-full text-xl hover:bg-gray-100 transition shadow-xl">KEMBALI KE AWAL</button>
+                <button onclick="resetQuiz(); goToSlide(6);" class="bg-yellow-400 text-blue-900 font-bold px-10 py-4 rounded-full text-xl hover:bg-yellow-300 transition shadow-xl">ULANG KUIS</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Overlay Feedback -->
+    <div id="feedback" class="feedback-overlay text-white">
+        <div class="max-w-md w-full bg-white text-gray-800 p-10 rounded-3xl shadow-2xl transform animate__animated animate__zoomIn border-b-8 border-gray-200">
+            <div id="feedback-icon" class="text-8xl mb-4">✅</div>
+            <h3 id="feedback-title" class="text-4xl font-header mb-4">Hebat!</h3>
+            <p id="feedback-text" class="text-xl mb-10 leading-relaxed"></p>
+            <button onclick="hideFeedback()" id="feedback-btn" class="bg-blue-600 text-white px-12 py-4 rounded-full font-bold text-xl hover:bg-blue-700 transition w-full shadow-lg">LANJUT</button>
+        </div>
+    </div>
+
+    <script>
+        let currentSlide = 1;
+        const totalSlides = 7;
+        let score = 0;
+        let currentQuestionIndex = 0;
+
+        const questions = [
+            {
+                q: "Kamu tidak sengaja mematahkan pensil teman saat meminjamnya. Apa tindakan jujurmu?",
+                options: [
+                    { text: "Diam-diam mengembalikannya agar tidak ketahuan", correct: false, msg: "Aduh! Menutup-nutupi kesalahan itu tidak jujur." },
+                    { text: "Mengaku, minta maaf, dan menggantinya", correct: true, msg: "MANTAP! Kamu berani jujur dan bertanggung jawab!" },
+                    { text: "Bilang ke teman kalau pensilnya memang sudah rapuh", correct: false, msg: "Wah, itu namanya mencari alasan dan tidak jujur." }
+                ]
+            },
+            {
+                q: "Temanmu sedang diejek oleh kelompok lain. Sebagai penjaga lisan, apa tindakanmu?",
+                options: [
+                    { text: "Ikut tertawa biar dianggap keren", correct: false, msg: "Eits! Menertawakan teman itu menyakiti hatinya." },
+                    { text: "Membela temanmu dan mengajaknya pergi", correct: true, msg: "LUAR BIASA! Pahlawan sejati selalu membela yang benar." },
+                    { text: "Diam saja pura-pura tidak dengar", correct: false, msg: "Diam saat teman disakiti itu kurang baik, yuk lebih peduli!" }
+                ]
+            },
+            {
+                q: "Guru sedang menjelaskan materi, tapi teman sebangkumu mengajak mengobrol. Bagaimana adabmu?",
+                options: [
+                    { text: "Mengobrol saja biar seru", correct: false, msg: "Wah, itu tidak sopan kepada Guru yang sedang bicara." },
+                    { text: "Menjawab sebentar lalu lanjut ngobrol", correct: false, msg: "Fokus belajar dulu ya agar ilmunya berkah." },
+                    { text: "Menyuruh teman diam dengan sopan dan fokus mendengarkan", correct: true, msg: "CERDAS! Menghormati guru adalah kunci keberkahan ilmu." }
+                ]
+            },
+            {
+                q: "Kamu menemukan uang 10 ribu di lantai kelas. Apa tindakan jujurmu?",
+                options: [
+                    { text: "Beli jajan di kantin karena tidak ada yang lihat", correct: false, msg: "Ingat, itu bukan milikmu. Memakan yang bukan hak kita itu dosa." },
+                    { text: "Lapor ke guru agar diumumkan pemiliknya", correct: true, msg: "JUARA! Kejujuranmu menyelamatkanmu dari dosa." },
+                    { text: "Simpan dulu, kalau tidak ada yang tanya baru dipakai", correct: false, msg: "Mencari pemiliknya dulu itu wajib ya." }
+                ]
+            },
+            {
+                q: "Kamu sedang kesal karena kalah dalam sebuah permainan. Bagaimana perilakumu?",
+                options: [
+                    { text: "Marah-marah dan bilang temannya curang", correct: false, msg: "Jangan emosi ya, dalam permainan ada menang dan kalah." },
+                    { text: "Tetap bersalaman dan bilang 'Selamat ya!'", correct: true, msg: "SPORTIF! Hati yang lapang adalah ciri orang yang disiplin." },
+                    { text: "Berhenti main dan memusuhi teman yang menang", correct: false, msg: "Persahabatan jauh lebih penting daripada sebuah permainan." }
+                ]
+            }
+        ];
+
+        function updateSlides() {
+            document.querySelectorAll('.slide').forEach(s => {
+                s.classList.remove('active');
+                s.classList.remove('animate__animated', 'animate__fadeIn');
+            });
+            const activeSlide = document.getElementById(`slide-${currentSlide}`);
+            activeSlide.classList.add('active', 'animate__animated', 'animate__fadeIn');
+            
+            if (currentSlide === 6) {
+                renderQuestion();
+            }
+        }
+
+        function nextSlide() {
+            if (currentSlide < totalSlides) {
+                currentSlide++;
+                updateSlides();
+            }
+        }
+
+        function goToSlide(n) {
+            currentSlide = n;
+            updateSlides();
+        }
+
+        // Misi 2 Filter Lisan
+        function filterLisan(btn, isGood) {
+            const text = btn.innerText;
+            const container = document.getElementById(isGood ? 'lisan-baik' : 'lisan-buruk');
+            
+            // Tambahkan ke container
+            const tag = document.createElement('span');
+            tag.className = `inline-block m-1 px-3 py-1 rounded-full text-xs font-bold ${isGood ? 'bg-green-400 text-white' : 'bg-red-400 text-white animate__animated animate__shakeX'}`;
+            tag.innerText = text;
+            container.appendChild(tag);
+            
+            // Beri feedback suara sederhana
+            speak(isGood ? "Bagus!" : "Jangan diucap!");
+            
+            // Disable button
+            btn.style.opacity = '0.3';
+            btn.onclick = null;
+        }
+
+        // Misi 3 Adab Explorer
+        function showAdab(icon, title, text) {
+            const display = document.getElementById('adab-display');
+            document.getElementById('adab-icon-big').innerText = icon;
+            document.getElementById('adab-title-big').innerText = title;
+            document.getElementById('adab-text-big').innerText = text;
+            
+            display.classList.remove('hidden');
+            display.classList.remove('animate__fadeInUp');
+            void display.offsetWidth; // Trigger reflow
+            display.classList.add('animate__fadeInUp');
+            
+            speak(title + ". " + text);
+        }
+
+        // Kuis Logika
+        function renderQuestion() {
+            const container = document.getElementById('quiz-question');
+            const optionsContainer = document.getElementById('quiz-options');
+            const qNum = document.getElementById('current-q-num');
+            const totalNum = document.getElementById('total-q-num');
+            
+            qNum.innerText = currentQuestionIndex + 1;
+            totalNum.innerText = questions.length;
+            
+            const currentQ = questions[currentQuestionIndex];
+            container.innerText = currentQ.q;
+            optionsContainer.innerHTML = '';
+            
+            currentQ.options.forEach((opt, idx) => {
+                const btn = document.createElement('button');
+                btn.className = "w-full py-4 px-6 border-2 border-gray-200 rounded-2xl hover:bg-red-50 hover:border-red-300 text-xl text-left transition font-bold shadow-sm";
+                btn.innerText = opt.text;
+                btn.onclick = () => handleAnswer(opt.correct, opt.msg);
+                optionsContainer.appendChild(btn);
+            });
+        }
+
+        function handleAnswer(isCorrect, msg) {
+            if (isCorrect) score += 20;
+            document.getElementById('score-display').innerText = `Skor: ${score}`;
+            showFeedback(isCorrect, msg);
+        }
+
+        function showFeedback(isCorrect, message) {
+            const overlay = document.getElementById('feedback');
+            const icon = document.getElementById('feedback-icon');
+            const title = document.getElementById('feedback-title');
+            const text = document.getElementById('feedback-text');
+            const btn = document.getElementById('feedback-btn');
+            
+            icon.innerText = isCorrect ? '✅' : '❌';
+            title.innerText = isCorrect ? 'HEBAT!' : 'ADUH...';
+            title.className = isCorrect ? 'text-4xl font-header mb-4 text-green-600' : 'text-4xl font-header mb-4 text-red-600';
+            text.innerText = message;
+            
+            if (currentQuestionIndex === questions.length - 1) {
+                btn.innerText = "LIHAT HASIL AKHIR";
+            } else {
+                btn.innerText = "LANJUTKAN MISI";
+            }
+
+            overlay.style.display = 'flex';
+            speak(message);
+        }
+
+        function hideFeedback() {
+            document.getElementById('feedback').style.display = 'none';
+            window.speechSynthesis.cancel();
+            
+            if (currentQuestionIndex < questions.length - 1) {
+                currentQuestionIndex++;
+                renderQuestion();
+            } else {
+                document.getElementById('final-score-text').innerText = `Skor Akhir: ${score}`;
+                goToSlide(7);
+            }
+        }
+
+        function resetQuiz() {
+            score = 0;
+            currentQuestionIndex = 0;
+            document.getElementById('score-display').innerText = `Skor: 0`;
+        }
+
+        function speak(text) {
+            const speech = new SpeechSynthesisUtterance(text);
+            speech.lang = 'id-ID';
+            window.speechSynthesis.speak(speech);
+        }
+
+        // Keyboard Nav (Disable on Slide 6)
+        document.addEventListener('keydown', (e) => {
+            if (currentSlide !== 6) { 
+                if (e.key === 'ArrowRight' || e.key === ' ') nextSlide();
+                if (e.key === 'ArrowLeft' && currentSlide > 1) {
+                    currentSlide--;
+                    updateSlides();
+                }
+            }
+        });
+    </script>
+</body>
+</html>
